@@ -7,6 +7,7 @@ in {
   home.file = {
     ".local/share/icons/hicolor/scalable/apps/kindleIcon.svg".source = ./desktop/icons/kindleIcon.svg;
     ".local/share/icons/hicolor/scalable/apps/ExcelIcon.svg".source = ./desktop/icons/ExcelIcon.svg;
+    ".local/share/icons/hicolor/scalable/apps/GoogleSheetsIcon".source = ./desktop/icons/GoogleSheetsIcon.svg;
   };
 
   # whatsapp .desktop
@@ -36,5 +37,15 @@ in {
     Terminal=false
     Type=Application
     Categories=Office;
+  '';
+  home.file.".local/share/applications/SpreadSheets.desktop".text = ''
+    [Desktop Entry]
+    Name=SpreadSheets
+    Exec=google-chrome --app=https://docs.google.com/spreadsheets/
+    Icon=GoogleSheetsIcon
+    Terminal=false
+    Type=Application
+    Categories=Office;
+
   '';
 }
