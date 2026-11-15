@@ -57,7 +57,8 @@ in {
     obsidian
     super-productivity
     krita
-
+    brave
+    brave-origin
     # wallpaper
     awww
     mpvpaper

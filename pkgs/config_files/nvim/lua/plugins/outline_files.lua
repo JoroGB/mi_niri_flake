@@ -8,22 +8,13 @@ return {
   opts = {
     outline_window = {
       position = "left",
-      width = 25,
+      width = 20,
     },
     outline_items = {
       show_symbol_details = true,
     },
     symbols = {
-      filter = {
-        "Class",
-        "Constructor",
-        "Enum",
-        "Function",
-        "Interface",
-        "Module",
-        "Method",
-        "Struct",
-      },
+      filter = false,
     },
   },
 }

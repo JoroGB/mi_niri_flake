@@ -1,6 +1,14 @@
-{...}: {
+{
+  inputs,
+  pkgs,
+  ...
+}: let
+  old = inputs.pihole-stable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+in {
   services.pihole-ftl = {
     enable = true;
+    package = old.pihole-ftl;
+    piholePackage = old.pihole;
     settings = {
       # see <https://docs.pi-hole.net/ftldns/configfile/>
 
@@ -21,6 +29,7 @@
   systemd.network.wait-online.enable = true;
 
   services.pihole-web = {
+    package = old.pihole-web;
     enable = true;
     ports = ["8443s"];
   };

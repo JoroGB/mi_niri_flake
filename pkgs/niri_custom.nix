@@ -153,8 +153,8 @@
       input = {
         focus-follows-mouse.enable = false;
         keyboard.xkb = {
-          layout = "us,es, us";
-          variant = ",,colemak_dh";
+          layout = "us,es";
+          variant = ",,";
           options = "grp:win_space_toggle";
         };
         mouse = {
@@ -183,6 +183,7 @@
             && ocr -p /tmp/ocr_t/data.png | wl-copy
         '';
         "Mod+F3".action = spawn-sh "CONTENT_IMG_N=$(ocr-tr -t es -r) && notify-send Traduccion \"$CONTENT_IMG_N\" && wl-copy \"$CONTENT_IMG_N\"";
+        "Mod+F5".action = spawn-sh "wl-paste >> $HOME/Documents/words_to_search.txt && notify-send \"adding to custom words file\"";
         #Multimedia
         "XF86AudioRaiseVolume".action = spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.01+";
         "XF86AudioLowerVolume".action = spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.01-";

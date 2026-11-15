@@ -12,6 +12,8 @@
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
 
     ocrs-legacy.url = "github:nixos/nixpkgs?ref=nixos-26.05";
+    pihole-stable.url = "github:nixos/nixpkgs/02c087f3fe673c9e317f206a627cb6b910336dbe";
+
     fenix = {
       url = "github:nix-community/fenix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -65,16 +67,16 @@
     overlays_flake = [
       niri-flake.overlays.niri
       fenix.overlays.default
-      (final: prev: {
-        pihole-ftl = prev.pihole-ftl.overrideAttrs (old: {
-          env =
-            (old.env or {})
-            // {
-              NIX_CFLAGS_COMPILE =
-                (old.env.NIX_CFLAGS_COMPILE or "") + " -Wno-error=unused-but-set-variable";
-            };
-        });
-      })
+      # (final: prev: {
+      #   pihole-ftl = prev.pihole-ftl.overrideAttrs (old: {
+      #     env =
+      #       (old.env or {})
+      #       // {
+      #         NIX_CFLAGS_COMPILE =
+      #           (old.env.NIX_CFLAGS_COMPILE or "") + " -Wno-error=unused-but-set-variable";
+      #       };
+      #   });
+      # })
     ];
     # callpackages
     # home manager settings
@@ -103,6 +105,10 @@
         ./config/configuration.nix
         ./config/modules/sddm-themes.nix
       ];
+    };
+    nixosConfigurations.pc_l = nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      specialArgs = [];
     };
   };
 }

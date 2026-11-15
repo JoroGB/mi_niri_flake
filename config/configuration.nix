@@ -1,6 +1,7 @@
 {
   config,
   pkgs,
+  inputs,
   ...
 }:
 # ← Agregar inputs aquí
@@ -350,7 +351,6 @@
     nixos-shell
     direnv
     cron
-    glances
     python3
     pkg-config
     fastfetch
@@ -360,6 +360,7 @@
     rnote
     bottom
     guvcview
+    #TODO: Esperar a que actualizen anki o cambiarse a la version anterior intalada de nixpkgs
     anki
     # zennotes-desktop
     posting
@@ -393,7 +394,7 @@
     scrcpy
     android-tools
     android-studio
-    brave
+    # brave
     google-chrome
     vivaldi
     vscode
