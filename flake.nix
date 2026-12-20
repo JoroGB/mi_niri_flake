@@ -5,15 +5,22 @@
     # pc_control = {
     #   url = "path:/home/joronix/Proyects/pc_control";
     # };
+    nixgl = {
+      url = "github:nix-community/nixGL";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     mangowm = {
       url = "github:mangowm/mango";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
+    zed-editor = {
+      url = "github:zed-industries/zed";
+    };
 
     ocrs-legacy.url = "github:nixos/nixpkgs?ref=nixos-26.05";
     pihole-stable.url = "github:nixos/nixpkgs/02c087f3fe673c9e317f206a627cb6b910336dbe";
-
+    llm-agents.url = "github:numtide/llm-agents.nix";
     fenix = {
       url = "github:nix-community/fenix";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -83,8 +83,8 @@
           scale = 1.1;
           mode = {
             width = 2560;
-            height = 1440;
-            refresh = 179.999;
+            height = 1080;
+            refresh = 99.943;
           };
         };
         "HDMI-A-1" = {
@@ -105,7 +105,7 @@
         gaps = 4;
         focus-ring = {
           width = 1.6;
-          active.color = "#59BD5E";
+          active.color = "#cc1100";
         };
 
         tab-indicator = {

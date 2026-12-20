@@ -16,7 +16,7 @@
     ./modules/mongodb-conf.nix
     ./modules/virt-conf.nix
     ./modules/user_service.nix
-    ./modules/pihole-conf.nix
+    # ./modules/pihole-conf.nix
   ];
   nixpkgs.config.permittedInsecurePackages = [
     "openssl-1.1.1w"
@@ -92,21 +92,20 @@
       ];
       allowedUDPPortRanges = allowedTCPPortRanges;
     };
-    networkmanager.enable = true;
-    networkmanager.dns = "none";
-    nameservers = ["127.0.0.1"];
+    # networkmanager.enable = true;
+    # networkmanager.dns = "none";
+    # nameservers = ["127.0.0.1"];
     hostName = "nixos";
 
-    # wireless = {
-    #
-    #   enable = false;
-    #   networks = {
-    #   DOMA = {
-    #   ssid = "DOMA";
-    #   pskRaw = "8ac2623ddfaabbe16e42dbb624a803fd9fcd36dd510b7dacc126758cf9cc4c92";
-    #   };
-    #   };
-    # };
+    wireless = {
+      enable = true;
+      networks = {
+        DOMA = {
+          ssid = "DOMA";
+          pskRaw = "8ac2623ddfaabbe16e42dbb624a803fd9fcd36dd510b7dacc126758cf9cc4c92";
+        };
+      };
+    };
   };
 
   # Habilitar Wayland y sesión de login
@@ -207,6 +206,10 @@
     users = [
       {
         username = "joro";
+        passwordFile = config.age.secrets.anki-password.path;
+      }
+      {
+        username = "irene";
         passwordFile = config.age.secrets.anki-password.path;
       }
     ];

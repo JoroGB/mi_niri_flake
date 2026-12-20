@@ -4,8 +4,10 @@
   inputs,
   ...
 }: let
+  junie = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.junie;
   azure-translate = pkgs.callPackage ./pkgs/azure-tr-bin.nix {};
-  paddle-ocr-stable = inputs.ocrs-legacy.legacyPackages.${pkgs.system}.rust-paddle-ocr;
+  paddle-ocr-stable = inputs.ocrs-legacy.legacyPackages.${pkgs.stdenv.hostPlatform.system}.rust-paddle-ocr;
+  zed-latest = inputs.zed-editor.packages.${pkgs.stdenv.hostPlatform.system}.default;
   pinyin-c = pkgs.writeShellApplication {
     name = "pinyin";
     runtimeInputs = [(pkgs.python3.withPackages (ps: [ps.pypinyin]))];
@@ -41,6 +43,7 @@ in {
     ./pkgs/alacritty_config.nix
     ./pkgs/kitty.nix
     ./pkgs/dot-desktop.nix
+    ./pkgs/zed-editor.nix
     # ./pkgs/waybar.nix
     # ./pkgs/minecraft-bedrock.nix
   ];
@@ -90,6 +93,7 @@ in {
     paddle-ocr-stable
     pinyin-c
     ocr-tr
+    junie
 
     (callPackage ./pkgs/zennotes.nix {})
     (python3.withPackages (ps:

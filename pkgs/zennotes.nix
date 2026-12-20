@@ -3,12 +3,12 @@
   appimageTools,
   fetchurl,
 }: let
-  version = "2.84.0";
+  version = "2.85.0";
   pname = "ZenNotes";
   name = "${pname}-${version}";
   src = fetchurl {
     url = "https://github.com/ZenNotes/zennotes/releases/download/v${version}/ZenNotes-${version}-linux-x86_64.AppImage";
-    hash = "sha256:f297377cabd98aca704f57ee1a5cc14b22b80bfb3798ac8a1ece0bb57260e49c";
+    hash = "sha256:242eb7c9467673d8032fcb59c52b4f516be0f7902bcbe48bebeba66bf09f6da5";
   };
 
   appimageContents = appimageTools.extract {inherit pname version src;};
